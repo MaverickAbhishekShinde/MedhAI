@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #5b4ce6;
+  --color-primary-hover: #4939d6;
+  --color-primary-soft: #eeecfe;
+  --color-primary-ring: rgba(91, 76, 230, 0.28);
+
+  --color-accent: #ff7a59;
+  --color-accent-hover: #f06543;
+  --color-accent-soft: #fff0eb;
+
+  --color-success: #10b981;
+  --color-success-soft: #e6fbf3;
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fef5e4;
+  --color-danger: #ef4444;
+  --color-danger-soft: #fdecec;
+
+  --color-bg: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0f2f8;
+  --color-border: #e4e7f0;
+  --color-ink: #1b1e2e;
+  --color-ink-muted: #646a82;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--color-primary-ring);
+    outline-offset: 2px;
+  }
+}
+
+.medhai-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 20px -6px rgba(27, 30, 46, 0.06);
+}
+
+.medhai-fade-in {
+  animation: medhaiFadeIn 0.28s ease-out both;
+}
+
+@keyframes medhaiFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion: both OS preference and explicit in-app toggle */
+@media (prefers-reduced-motion: reduce) {
+  .medhai-fade-in,
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion="true"] .medhai-fade-in,
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
